@@ -97,6 +97,22 @@ Keep security and authorization constraints constant. Prefer task-specific subag
 
 Source: https://arxiv.org/abs/2609.32459
 
+## Route parallel subagents by observed marginal yield
+
+The 2026-11-25 preprint by Lyu, Yin and Zhang compares single agents and parallel delegation on NL2Repo/ProgramBench repository construction. On random tasks, the extra hidden-test score was roughly 1–5 percentage points at up to 3.8 times cost; single agents matched or beat multi-agent variants at equal cost. Hard reference-program tasks benefited more. A prompt to probe the reference before implementing recovered much of the gain for one model but not newer ones. Fresh sessions improved early progress from stalled snapshots in the small long-run study; final gains were less consistent. This is not a PR-repair or production trial.
+
+Proposed routing policy (thresholds are starting hypotheses, not paper results):
+
+- Default to one agent with a fixed budget and independent acceptance gates. If a trusted reference exists, require a few differential probes covering normal, boundary and error behavior before changes.
+- Record artifact SHA, accepted/rejected criterion IDs, remaining budget and failed hypotheses after each check cycle. Count new verified outcomes, not tool calls or test count.
+- After three cycles with no new verified outcome, checkpoint code and start a fresh reasoning session with goal, current artifact and evidence; preserve policy and authoritative state outside the transcript.
+- Fan out only when tasks have independent interfaces or a separate investigation could resolve a specific blocker. Use isolated worktrees, declared ownership, one integrator and end-to-end gates; do not parallel-edit shared interfaces. Cap workers and total cost, cancel stale tasks.
+- Stop with explicit unresolved criteria when budget is exhausted. Never remove an independent safety/acceptance gate to fund fan-out.
+
+Compare single, single+reference probe, fresh-session takeover and bounded parallel on 30 real tasks stratified by difficulty and coupling, with three repeats at matched cost and separately matched wall time. Record fully accepted outcomes, escaped defects, review minutes and cost per accepted task. Keep task/check inputs fixed across variants. Retain the cheapest variant meeting the quality floor for each task family; measure again on model upgrades.
+
+Source: https://arxiv.org/abs/2611.33893 (2026-11-25).
+
 ## Failure modes / caveats
 
 - **Benchmark drift:** an ablation set that contains only easy tasks will incorrectly tell you that verification layers are useless.
