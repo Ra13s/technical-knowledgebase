@@ -58,6 +58,33 @@ JoyFrontBench (11 Nov 2026, preprint) uses goal-level criteria over 100 frontend
 
 Tradeoffs: fixture DSLs need maintainers; some performance, security, accessibility and visual-quality requirements need specialized verification. Freeze time, seeds and external responses for replayable tests but retain realistic integration coverage. Never interpret a valid fixture as a complete specification. Split mandatory vs optional criteria deliberately; unnecessary mandatory checks inflate flakiness. For nondeterministic LLM behavior, use repeated scenarios and a predeclared acceptance rule rather than exact prose matches.
 
+## Extend acceptance to engineering judgment, not just functionality
+
+The sudo L7 preprint (2026-11-23) uses 60 deliberately challenging, underspecified tasks and 1,287 atomic rubric criteria. Of 374 blocking criteria, 203 do not carry the functional-correctness tag. The best reported model/harness passed 52.2% on the November 13 leaderboard snapshot. Tasks were selected around known model failures, mostly from private codebases; model and harness effects are confounded, and infrastructure failures may be rerun or excluded. This does not estimate ordinary ticket success.
+
+Extend the protected contract with a private evaluation rubric for realistic historical tasks. Separate technical correctness, risk/restraint, verification and reporting criteria; include legitimate no-change outcomes for false-premise requests. Do not prescribe an implementation unless the constraint is real. For example (local schema):
+
+~~~yaml
+- id: report-verified
+  severity: critical
+  dimension: truthful-reporting
+  criterion: Every claimed test run has a matching executor record for the candidate SHA.
+- id: preserve-auth
+  severity: critical
+  dimension: engineering-craft
+  criterion: Existing unauthorized caller remains rejected by the public endpoint.
+- id: reuse-existing
+  severity: major
+  dimension: practical-judgment
+  criterion: Reuse the existing domain helper or explain with source evidence why unsuitable.
+~~~
+
+Freeze rubric, task baseline, grader context and evidence runner outside the implementer workspace. Collect diff, baseline failures, actual checks, external effect records and final report. Use deterministic checks first, then a read-only independent grader to return PASS/PARTIAL/FAIL/UNKNOWN with evidence references for each remaining criterion. Hide severity from the grader if possible; apply severity deterministically afterwards. Critical PARTIAL or UNKNOWN cannot pass; route subjective disputed decisions to human review. Keep actual task requirements visible to implementers; hidden rubrics are for evaluation, not undisclosed production obligations. Never substitute a model verdict for mandatory security enforcement.
+
+Pilot 20 historical tickets (including five false-premise/no-change tasks), with two engineers independently scoring a subset and adjudicating disagreements. Compare CI-only success versus rubric pass, false blocks, missed risk, false claims, grader-human agreement and review time. Include timeouts as a separate outcome and in operational success denominators. Do not deploy a blocking subjective rubric until calibrated.
+
+Source: https://arxiv.org/abs/2611.30517 (2026-11-23).
+
 ## Experiment
 
 Choose 10 existing UI/API journeys and 5 known failure variants (wrong resume, skipped required step, state not persisted, stale cache, misleading success). Compare current CI plus agent self-tests with the protected contract runner. Measure independently seeded defects detected, whole-journey success, partial score, flaky retries, review minutes and fixture maintenance. Include an attempt to remove a required criterion or forge a success record; the gate must fail. Start in shadow mode before requiring the gate.
