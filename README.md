@@ -21,6 +21,7 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-11-29 — Buy missing agent capabilities, preserve durable authority](briefs/2026-11-29.md)
 - [2026-11-25 — Protect whole-goal acceptance and capture direct evidence](briefs/2026-11-25.md)
 - [2026-11-21 — Caller-scoped agent authority, caching and live costs](briefs/2026-11-21.md)
 - [2026-11-17 — Independent evidence before autonomous scale](briefs/2026-11-17.md)
@@ -62,6 +63,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`DuckDB for set-based Spring Batch transforms`](topics/spring/spring-batch-duckdb-transforms.md) — replace large in-memory grouping/join/aggregation loops with an embedded analytical SQL step when the workload fits.
 
 ### Spring / AI
+
+- [`Spring AI durable tool confirmation`](topics/spring/spring-ai-durable-tool-confirmation.md) — park a confirmation-required turn across JVM restarts with a persistent question, exact approval binding and effect recovery.
 
 - [`Spring AI modern MCP caller-scoped clients`](topics/spring/spring-ai-modern-mcp-client-scope.md) — choose per-request or per-principal MCP discovery/invocation identity and test private tool-list isolation, credential revocation and blocking callback resolution.
 - [`Spring AI Redis semantic cache isolation`](topics/spring/spring-ai-semantic-cache-scope.md) — scope semantic cache hits to trusted user/entitlement context in Spring AI 2.1/2.0.3 and test cross-tenant collisions, TTL and bypasses.
