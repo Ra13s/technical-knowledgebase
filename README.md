@@ -21,6 +21,8 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-03 — Measure discovery before buying repair autonomy](briefs/2026-12-03.md)
+
 - [2026-11-29 — Buy missing agent capabilities, preserve durable authority](briefs/2026-11-29.md)
 - [2026-11-25 — Protect whole-goal acceptance and capture direct evidence](briefs/2026-11-25.md)
 - [2026-11-21 — Caller-scoped agent authority, caching and live costs](briefs/2026-11-21.md)
@@ -43,6 +45,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 ## Canonical knowledge
 
 ### Java
+
+- [`Virtual-thread streaming with stream-source`](topics/java/stream-source-virtual-thread-streaming.md) — experiment with a closeable pull stream, bounded handoff and cancellation using 0.8.0.
 
 - [`Switching over evolving sealed APIs`](topics/java/evolving-sealed-api-switches.md) — keep compiler exhaustiveness for hierarchies we own, but control the runtime failure path for independently evolving sealed dependencies.
 - [`Java 27 hybrid post-quantum TLS 1.3`](topics/java/java-27-hybrid-tls-key-exchange.md) — canary JSSE hybrid named groups, confirm real negotiation, test middleboxes and classic fallback.
@@ -117,6 +121,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`MCP protocol upgrades and conformance`](topics/ai/mcp-protocol-upgrades-and-conformance.md) — isolate protocol-version adapters at the boundary, test old/new contracts and run the official MCP conformance suite in CI.
 
 ### Testing / API contracts
+
+- [`Open-ended bug discovery evaluation`](topics/testing/open-ended-bug-discovery-eval.md) — measure evidence-grounded discovery separately from repair using frozen snapshots, protected tests and matched budgets.
 
 - [`Protected goal-level acceptance contracts`](topics/testing/protected-goal-acceptance-contracts.md) — freeze human-reviewed behavioral fixtures and verify mandatory outcomes against one immutable artifact, not aggregate partial scores.
 - [`JVM CI timeout thread dumps`](topics/testing/jvm-ci-timeout-thread-dumps.md) — capture JVM stacks before Surefire/Failsafe or CI kills hung test processes; preserve bounded diagnostics.
