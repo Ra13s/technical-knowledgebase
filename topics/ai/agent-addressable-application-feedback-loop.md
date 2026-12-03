@@ -176,3 +176,21 @@ Choose one UI flow that agents modify often:
 - [Evidence-gated coding-agent edits](evidence-gated-coding-agent-edits.md)
 - [Bind agent approvals to the exact side effect](enforcement-bound-agent-approvals.md)
 - [Deterministic outer loop for coding-agent platforms](deterministic-outer-loop-agent-platform.md)
+
+## Extend the feedback loop to reviewers: revision-bound preview environments
+
+Aleph One's 2026 e-commerce case study describes a second bottleneck: implementation sandboxes alone did not make PRs easy to review. The pending queue grew from 15 to 50. The team moved from four shared test environments to a preview per PR, with synthetic seeded data and selected browser tests (at most 25 specs from a 3.5-hour suite). This is an observed deployment change, not a controlled comparison.
+
+Reusable implementation proposal:
+
+- Controller watches PR open/synchronize/close, stores desired head SHA, and builds an immutable image for that SHA in unprivileged CI. Deploy by image digest into an isolated, quota-limited namespace with per-preview seeded DB/cache, synthetic accounts, no production secrets, restricted egress and authenticated review access.
+- Readiness and browser checks must verify the live app's revision/digest, not merely HTTP 200. If a newer push arrives, cancel older checks and ignore stale results. Publish the exact SHA, preview link, test manifest, screenshots and result references on the current PR only.
+- Maintain protected mandatory smoke/goal scenarios and deterministic diff-to-test mappings. An agent may suggest additional specs, but never silently remove mandatory tests. Run full suite on high-risk/unmapped changes and periodically to estimate missed regressions.
+- On PR close/merge, delete namespace, volumes and credentials; a periodic TTL reconciler removes orphans (the case study uses five idle days). Verify deletion, budget concurrent previews and prioritize older review-ready work rather than increasing PR arrival rate indefinitely.
+- Measure queue age, review wait and active review minutes, preview provisioning time/cost, selected-vs-full-suite miss rate and escaped defects. An unauthenticated preview is not an acceptable shortcut.
+
+The vendor reports 518 runs, 88 PRs and 57 merges during August–October (57/63 among decided PRs); 25 were not in that decided denominator. About $20 is model cost per task, not full cost per merge. No causal productivity or security guarantee follows. Pilot on a small application first.
+
+Source: https://www.aleph1.io/work/autonomous-coding-agent
+
+Related: [Protected goal acceptance](../testing/protected-goal-acceptance-contracts.md) and [Agent fleet unit economics](agent-fleet-unit-economics.md).
