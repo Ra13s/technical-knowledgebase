@@ -21,6 +21,7 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-07 — Promote autonomy by delivery stage](briefs/2026-12-07.md)
 - [2026-12-03 — Measure discovery before buying repair autonomy](briefs/2026-12-03.md)
 
 - [2026-11-29 — Buy missing agent capabilities, preserve durable authority](briefs/2026-11-29.md)
@@ -45,6 +46,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 ## Canonical knowledge
 
 ### Java
+
+- [Portable JVM AOT caches for containers](topics/java/portable-jvm-aot-cache.md) — avoid CPU-specific adapter crashes and verify actual image startup on mixed CPU fleets.
 
 - [`Virtual-thread streaming with stream-source`](topics/java/stream-source-virtual-thread-streaming.md) — experiment with a closeable pull stream, bounded handoff and cancellation using 0.8.0.
 
@@ -79,6 +82,9 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`Spring AI 2.1 DecisionModel typed decision gates`](topics/spring/spring-ai-typesafe-jev-decision-gates.md) — migrate Jev/TypeSafe-specific integrations to core typed decisions with refusal handling, calibrated thresholds and separate community extensions.
 
 ### Coding agents / AI protocols
+
+- [Stage-level shadow rollout of coding-agent autonomy](topics/ai/staged-agent-autonomy-rollout.md) — calibrate each delivery stage before granting scoped authority.
+- [Checkpoint-triggered code cleanup](topics/ai/checkpoint-triggered-code-cleanup.md) — compare isolated cleanup at settled subtasks against protected acceptance and artifact quality.
 
 - [`Event-triggered infrastructure agents with PR-first plan gates`](topics/ai/event-triggered-infrastructure-agent-pr-gates.md) — investigate alerts with scoped read-only access and propose versioned IaC changes behind an independent preview, policy and deployment authority.
 - [`Reference-oracle autonomous agent factory`](topics/ai/reference-oracle-autonomous-agent-factory.md) — independent reference-validated tests, issue finders and bounded fixers behind conformance and merge gates.
