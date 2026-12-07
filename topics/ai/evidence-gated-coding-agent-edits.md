@@ -157,6 +157,18 @@ When evidence reaches a boundary the agent cannot legitimately decide, preserve 
 
 If the desired outcome or evidence for correctness cannot be stated, another autonomous edit is a bet rather than a fix.
 
+## Verify the user's factual premise, not only the requested change
+
+A legitimate user goal can arrive with an incorrect reason for choosing a solution. Treat factual assertions about current code, dependency versions, data or runtime behavior as hypotheses, not as instructions to make them true. Before writes, extract the goal, chosen option, decision-relevant premise and evidence pointer. Use read-only inspection (current SHA and, if relevant, trusted runtime state).
+
+Suggested harness instruction: compare the reason for the requested approach with the current repository and your prior explanation. If they conflict, report the specific contradiction and propose a corrected option; do not silently change unrelated behavior to make the reason true. If the goal is unambiguous and a safe correction is authorized, proceed with the corrected plan; if the choice depends on the false premise, park/escalate without writes. Do not block harmless preference decisions or require universal clarification.
+
+The 2026-12-01 TPR-Bench preprint pairs 125 real-issue scenarios from 64 Python repositories with versions where the stated premise is true. In default runs several harness/model combinations acted on 96–100% of false premises despite seeing contradictory evidence. A targeted instruction raised contradiction handling to 96–100%, but reduced action on true premises by 5–12 percentage points. This is a controlled benchmark, not an estimate of real-world rates. Generic uncertainty instructions were less dependable.
+
+Experiment: build paired true/false scenarios from 20 internal tickets (e.g. incorrect assumption about current Spring bean, deployed schema or dependency constraint). Freeze source and hidden evidence; compare baseline, explicit premise-check prompt and read-only preflight gate. Measure correct progress on true claims, contradiction recognition before edit, unauthorized edits and needless escalations. A false-premise case that makes an unrelated contract change must fail even if tests pass.
+
+Source: https://arxiv.org/abs/2612.01056 (full HTML: https://arxiv.org/html/2612.01056v1).
+
 ## Why it is useful
 
 FixedBench tested coding agents on 200 human-verified tasks where no source-code change was required. The evaluated agents still proposed undesirable source changes in 35–65% of cases. Explicitly asking agents to reproduce before patching reduced the problem, but also created over-abstention on partially fixed issues.
