@@ -21,6 +21,7 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-11 — Treat agent handoffs as versioned engineering interfaces](briefs/2026-12-11.md)
 - [2026-12-07 — Promote autonomy by delivery stage](briefs/2026-12-07.md)
 - [2026-12-03 — Measure discovery before buying repair autonomy](briefs/2026-12-03.md)
 
@@ -64,12 +65,16 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 
 ### Spring / Java
 
+- [Thwart compiled template migration](topics/spring/thwart-compiled-template-migration.md) — pilot typed compiled MVC views against a protected behavioral and security baseline.
+
 - [`Spring Boot outbound SSRF mitigation with InetAddressFilter`](topics/spring/spring-boot-inetaddressfilter-ssrf.md) — filter resolved outbound HTTP destinations globally or per client, with explicit CIDR policies and tests.
 - [`Spring Data type-safe property paths`](topics/spring/spring-data-typed-property-paths.md) — replace compile-time-known string property names with refactoring-safe method references and typed nested paths.
 - [`JSpecify + NullAway null-safety`](topics/spring/jspecify-null-safety.md) — make packages non-null by default with `@NullMarked`, mark nullable type uses explicitly and optionally fail the build on contract violations.
 - [`DuckDB for set-based Spring Batch transforms`](topics/spring/spring-batch-duckdb-transforms.md) — replace large in-memory grouping/join/aggregation loops with an embedded analytical SQL step when the workload fits.
 
 ### Spring / AI
+
+- [Spring AI typed agent graphs](topics/spring/spring-ai-typed-agent-graphs.md) — compose typed agents and deterministic nodes with explicit context and replay-aware checkpoints.
 
 - [`Spring AI durable tool confirmation`](topics/spring/spring-ai-durable-tool-confirmation.md) — park a confirmation-required turn across JVM restarts with a persistent question, exact approval binding and effect recovery.
 

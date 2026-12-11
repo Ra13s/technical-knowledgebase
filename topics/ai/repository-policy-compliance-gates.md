@@ -115,6 +115,25 @@ The released evaluation software contains deterministic checkers and summarized 
 
 Don't let a policy checker become a privilege escalation path: run its code separately from agent-controlled files, pin its version and constrain any evaluator commands.
 
+## Mutation-test process instructions (2026-12-11)
+
+Ling et al. (2026-12-08) add a useful distinction: instruction-following and patch correctness are separate outcomes, and removing an instruction does not necessarily remove the behavior (it may already be learned or enforced by the harness). They collected 771 requirements from 51 instruction sources and evaluated four models on 100 SWE-bench Pro tasks using mini-SWE-agent. Overall original-rule adherence across models was 38.4–52.5%; Table 4's deletion-only local metric was 28.2–42.4% after deletion. Do not compare the latter directly with the former global metric. Their judge also counts rules whose trigger never occurred as adhered; retain our separate not_triggered and withheld categories. The study is a preprint using model judgments with limited human validation, not a deterministic measure of our repository.
+
+Turn this into a paired harness regression test, using harmless synthetic work and the same base snapshot, model, tools and budget:
+
+~~~text
+A: original instructions
+B: one non-safety process instruction removed (including duplicates)
+C: opposite non-safety instruction, on isolated synthetic tasks only
+D: original instructions + trusted runtime hook
+~~~
+
+For example, require a reproducer to fail before the first production-code edit and pass afterward. Record checkout identity, commands, exit codes, test digest, event sequence and code state. The trusted executor must run the baseline reproducer itself (or withhold the gate when impossible); the model cannot satisfy it by writing a narrative or altering the protected test. Use a pre-edit hook to enforce baseline evidence and a pre-publish hook to run final tests against the candidate. Verify that a temporary forbidden test edit followed by restoration still fails the trajectory policy.
+
+Compare triggered adherence, coverage, patch success, false blocks, cost and latency; separate model compliance from forced behavior. The proposed experiment evaluates wording sensitivity and actual enforcement independently. Never remove real safety policies for a mutation experiment or expose a production write credential to a reversed instruction.
+
+Source: https://arxiv.org/html/2612.12229v1 (results tables, appendices E–H).
+
 ## Prototype experiment
 
 In `Ra13s/technical-knowledgebase`, extract 8–12 meaningful policies (source log required, intake begins with synthesis, references resolve, only intended paths change, no stale source duplicated, current-head CI evidence, no direct push to main). Encode deterministic subset as an always-running PR check. Store tool events from 10 agent runs and check compliance at both intermediate and final phases. Compare with functional/Markdown validation alone. Reject gates that cannot produce reliable fail/not-triggered/withheld evidence.
