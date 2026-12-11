@@ -51,6 +51,28 @@ Runway reports 15 human objections among 977 AI-approved PRs during its Septembe
 
 LLM Gateway's December 2 account describes a related pipeline with path-based risk, independent review and deployment confirmation, but reports withdrawing a hard AI merge gate because of excessive blocking. This is a useful counterexample: calibrate reviewer disagreement and false blocking separately from safety policies. A semantic review score should not be confused with a trusted deterministic gate.
 
+## Careem: explicit contracts at organizational handoffs (2026-12-11)
+
+Careem's December 8 engineering account extends the staged model beyond coding: a product agent delegates qualitative research, data analysis and experiment design; approved product requirements feed design and an RFC; engineering and security review independently. Routine low-tier maintenance may auto-merge, but deployment stays human-controlled. Production findings feed either a maintenance loop or a human-directed product loop. Reported AI-assisted PR adoption exceeds 90% and deployments per engineer increased over 80% year on year; no causal comparison or escaped-defect denominator is provided.
+
+Prototype the handoff contract as an immutable versioned artifact rather than an unrestricted transcript:
+
+~~~yaml
+schema: engineering-handoff/v1
+task_id: EX-42
+from: product
+to: engineering
+artifact: approved-prd
+artifact_digest: "<sha256>"
+required_fields: [goal, acceptance_criteria, constraints]
+outcomes: [accepted, missing_fields, stale_artifact, needs_owner]
+approval: "<trusted approval record ID>"
+~~~
+
+The receiving service validates the schema, digest and actual approval record; a missing field routes to its owner instead of silently inventing it. Use the same mechanism for RFC -> build and build -> review; bind the latter to the candidate commit. Distinguish advisory preliminary security feedback from authoritative security review. Product, coding, review and deploy capabilities remain separate. Only a trusted router can advance stage state. Test an incomplete PRD, an edited approved RFC, a duplicate event and a misrouted security decision. Measure handoff rejection/rework, queue time and escaped defects. This is a proposed implementation inspired by the account, not Careem's internal schema.
+
+Source: https://engineering.careem.com/tech/posts/agentic-sdlc-at-careem-running-the-software-life-cycle-with-ai-agents
+
 ## Experiment
 
 Replay 60 historical PRs (20 low, 20 high-risk, 20 problematic or reverted). Hide human verdicts until agent verdict is saved. Record severity-weighted misses, false blocks, agreement, review time and CI identity. Inject a late push, duplicate event, red main and unresponsive approval; confirm no unauthorized merge and no duplicate work. Then run one month in shadow on real low-risk PRs; set tolerances with owners before evaluating. Do not remove human gates solely because this pilot succeeds.
