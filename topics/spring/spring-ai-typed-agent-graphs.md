@@ -18,8 +18,8 @@ Add to a compatible Spring AI 2.1 project (Spring Initializr offers an experimen
 
 Add separate artifacts spring-ai-agent-checkpoint and spring-ai-agent-session (same group/version) for checkpointing and conversation storage. The upstream project build requires JDK 17.0.19 or later; verify the exact Boot/BOM combination and use Java 21+ for virtual threads. A2A client/server modules are optional, not necessary for in-process agents.
 
-- Agent<I,O>: typed input and output, result(input) for synchronous completion and run(input) for asynchronous execution.
-- ChatClientAgent: adapt a ChatClient to a typed agent; non-String output uses structured output.
+- `Agent<I,O>`: typed input and output, result(input) for synchronous completion and run(input) for asynchronous execution.
+- ChatClientAgent: adapt a ChatClient to a typed agent; non-`String` output uses structured output.
 - ModelGraphAgent: combine model/tool loops with deterministic nodes and interrupts.
 - GraphAgent: orchestrate agents as nodes, selecting subsequent nodes through graph edges rather than letting the model choose every handoff.
 - AgentNodes.parallel and SelectionPolicy: select all, first, firstMatching or a bounded quorum; use parallelism only where independent work warrants it.

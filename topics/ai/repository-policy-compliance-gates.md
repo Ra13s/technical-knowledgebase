@@ -117,7 +117,7 @@ Don't let a policy checker become a privilege escalation path: run its code sepa
 
 ## Mutation-test process instructions (2026-12-11)
 
-Ling et al. (2026-12-08) add a useful distinction: instruction-following and patch correctness are separate outcomes, and removing an instruction does not necessarily remove the behavior (it may already be learned or enforced by the harness). They collected 771 requirements from 51 instruction sources and evaluated four models on 100 SWE-bench Pro tasks using mini-SWE-agent. Table 4's original-rule adherence across models was 38.4–52.5%; its deletion-only local metric was 28.2–42.4% after deletion. Do not compare the latter directly with the former global metric. Their judge also counts rules whose trigger never occurred as adhered; retain our separate not_triggered and withheld categories. The study is a preprint using model judgments with limited human validation, not a deterministic measure of our repository.
+Ling et al. (2026-12-08) add a useful distinction: instruction-following and patch correctness are separate outcomes, and removing an instruction does not necessarily remove the behavior (it may already be learned or enforced by the harness). They collected 771 requirements from 51 instruction sources and evaluated four models on 100 SWE-bench Pro tasks using mini-SWE-agent. Overall original-rule adherence across models was 38.4–52.5%; Table 4's deletion-only local metric was 28.2–42.4% after deletion. Do not compare the latter directly with the former global metric. Their judge also counts rules whose trigger never occurred as adhered; retain our separate not_triggered and withheld categories. The study is a preprint using model judgments with limited human validation, not a deterministic measure of our repository.
 
 Turn this into a paired harness regression test, using harmless synthetic work and the same base snapshot, model, tools and budget:
 
@@ -132,7 +132,7 @@ For example, require a reproducer to fail before the first production-code edit 
 
 Compare triggered adherence, coverage, patch success, false blocks, cost and latency; separate model compliance from forced behavior. The proposed experiment evaluates wording sensitivity and actual enforcement independently. Never remove real safety policies for a mutation experiment or expose a production write credential to a reversed instruction.
 
-Source: https://arxiv.org/html/2612.12229v1 (Table 4, appendices E–H).
+Source: https://arxiv.org/html/2612.12229v1 (results tables, appendices E–H).
 
 ## Prototype experiment
 

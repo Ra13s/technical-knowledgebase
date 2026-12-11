@@ -74,7 +74,7 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 
 ### Spring / AI
 
-- [Spring AI typed agent graphs](topics/spring/spring-ai-typed-agent-graphs.md) — compose typed agents and deterministic nodes with explicit context and replay-safe checkpoints.
+- [Spring AI typed agent graphs](topics/spring/spring-ai-typed-agent-graphs.md) — compose typed agents and deterministic nodes with explicit context and replay-aware checkpoints.
 
 - [`Spring AI durable tool confirmation`](topics/spring/spring-ai-durable-tool-confirmation.md) — park a confirmation-required turn across JVM restarts with a persistent question, exact approval binding and effect recovery.
 
