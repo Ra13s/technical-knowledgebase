@@ -21,6 +21,7 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-15 — Verify the requirement, boundary and implementation separately](briefs/2026-12-15.md)
 - [2026-12-11 — Treat agent handoffs as versioned engineering interfaces](briefs/2026-12-11.md)
 - [2026-12-07 — Promote autonomy by delivery stage](briefs/2026-12-07.md)
 - [2026-12-03 — Measure discovery before buying repair autonomy](briefs/2026-12-03.md)
@@ -133,6 +134,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 
 ### Testing / API contracts
 
+- [Specification-clause mutation testing](topics/testing/specification-clause-mutation-testing.md) — mutate requirements before generation; diagnose test gaps separately from generator insensitivity.
+
 - [`Open-ended bug discovery evaluation`](topics/testing/open-ended-bug-discovery-eval.md) — measure evidence-grounded discovery separately from repair using frozen snapshots, protected tests and matched budgets.
 
 - [`Protected goal-level acceptance contracts`](topics/testing/protected-goal-acceptance-contracts.md) — freeze human-reviewed behavioral fixtures and verify mandatory outcomes against one immutable artifact, not aggregate partial scores.
@@ -142,6 +145,9 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`Microcks Testcontainers contract testing`](topics/testing/microcks-testcontainers-contract-tests.md) — generate mocks and provider conformance tests from the same OpenAPI/AsyncAPI artifact inside local JUnit/CI tests.
 
 ### Platform / CI / dependency automation
+
+- [Scenario-bound fake providers](topics/platform/scenario-bound-fake-providers.md) — exercise real workflows with synthetic-only adapters and persisted failure scenarios.
+- [CALM architecture contract gates](topics/platform/calm-architecture-contract-gates.md) — validate machine-readable architecture patterns and independently verify implemented controls.
 
 - [`AWS Emulator local SDK integration tests`](topics/platform/aws-emulator-local-integration-tests.md) — run SigV4/HTTPS AWS SDK integration tests in isolated local emulator instances while retaining real-cloud fidelity gates.
 - [`Client journey trace forests`](topics/platform/client-journey-trace-forests.md) — group multiple separate client/server OTel request traces under an opaque page-context ID, with coordinated sampling and privacy gates.
