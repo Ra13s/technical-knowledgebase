@@ -95,3 +95,23 @@ Sources (October 18 release and implementation): https://dukehoff.com/en/blog/du
 - [Path-scoped repository instructions](path-scoped-repository-instructions.md)
 - [Ablate coding-agent harness scaffolding when models change](ablate-agent-harness-scaffolding.md)
 - [Evidence-gated coding-agent edits](evidence-gated-coding-agent-edits.md)
+
+## Bounded migration queue from an AST manifest (2026-12-15)
+
+Perry and Murugesan's 14 Dec 2026 InfoQ practitioner case describes a long-running Propel-to-Eloquent ORM migration: a reusable skill encodes migration rules; an AST tool enumerates reference files; a finite-state runner processes files with validation, time limits, and rollback on failure. Two consecutive identical error signatures trigger an early circuit break; the example allows at most three repair attempts per file. No controlled quality or cost measurements are supplied.
+
+For a Java migration, generate a manifest from compiler-resolved references at a pinned base, group files that must change atomically (e.g. signature plus callers), and record each group's dependency IDs, expected paths, baseline tree, status and last normalized error. State machine (proposed adaptation):
+
+~~~text
+PENDING -> CLAIMED -> EDIT -> VERIFY -> GREEN
+                         |     |
+                         +-----+-> bounded REPAIR
+                                    |
+                  same error twice / timeout / exhausted budget
+                                    v
+                  restore isolated candidate -> FAILED_NEEDS_REVIEW
+~~~
+
+Use a separate worktree for each independent group; do not roll back other agents' changes. Resume only from the last verified snapshot. If a failed group is a prerequisite, mark its dependents blocked rather than continuing blindly. Recompute the manifest after relevant changes and run full migration/parity checks on the final integrated tree. Try this on 20 repetitive API replacements and inject a persistent compile failure to measure wasted retries, rollback accuracy, missed usages and reviewer effort.
+
+Source: https://www.infoq.com/articles/engineering-trust-ai-modernization/
