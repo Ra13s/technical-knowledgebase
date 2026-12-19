@@ -21,6 +21,7 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-19 — Bound agent progress, incident evidence and MCP resources](briefs/2026-12-19.md)
 - [2026-12-15 — Verify the requirement, boundary and implementation separately](briefs/2026-12-15.md)
 - [2026-12-11 — Treat agent handoffs as versioned engineering interfaces](briefs/2026-12-11.md)
 - [2026-12-07 — Promote autonomy by delivery stage](briefs/2026-12-07.md)
@@ -75,6 +76,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 
 ### Spring / AI
 
+- [Spring AI MCP server resource bounds](topics/spring/spring-ai-mcp-server-resource-bounds.md) — cap sessions, idle retention and HTTP request sizes on patched releases.
+
 - [Spring AI typed agent graphs](topics/spring/spring-ai-typed-agent-graphs.md) — compose typed agents and deterministic nodes with explicit context and replay-aware checkpoints.
 
 - [`Spring AI durable tool confirmation`](topics/spring/spring-ai-durable-tool-confirmation.md) — park a confirmation-required turn across JVM restarts with a persistent question, exact approval binding and effect recovery.
@@ -88,6 +91,9 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`Spring AI 2.1 DecisionModel typed decision gates`](topics/spring/spring-ai-typesafe-jev-decision-gates.md) — migrate Jev/TypeSafe-specific integrations to core typed decisions with refusal handling, calibrated thresholds and separate community extensions.
 
 ### Coding agents / AI protocols
+
+- [Compaction livelock governor](topics/ai/compaction-livelock-governor.md) — check working-set feasibility, detect stalled context epochs and checkpoint safely.
+- [Progressive incident investigations (WaOps)](topics/ai/progressive-incident-investigation-waops.md) — deduplicate alerts, publish fast/deep evidence-linked reports and enforce tool risk.
 
 - [Stage-level shadow rollout of coding-agent autonomy](topics/ai/staged-agent-autonomy-rollout.md) — calibrate each delivery stage before granting scoped authority.
 - [Checkpoint-triggered code cleanup](topics/ai/checkpoint-triggered-code-cleanup.md) — compare isolated cleanup at settled subtasks against protected acceptance and artifact quality.

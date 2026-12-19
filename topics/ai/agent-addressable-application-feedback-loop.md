@@ -194,3 +194,24 @@ The vendor reports 518 runs, 88 PRs and 57 merges during August–October (57/63
 Source: https://www.aleph1.io/work/autonomous-coding-agent
 
 Related: [Protected goal acceptance](../testing/protected-goal-acceptance-contracts.md) and [Agent fleet unit economics](agent-fleet-unit-economics.md).
+
+## Publish revision-bound review evidence as GitHub PR artifacts
+
+GitHub introduced pull-request artifacts in public preview on 2026-12-15. Unlike workflow artifacts alone, these are Markdown/HTML reports surfaced on the PR itself. Use them to deliver preview screenshots, browser walkthroughs, measured performance deltas or independent verification reports without filling conversation comments.
+
+Enable Pull Request Artifacts in Feature preview, then use an authenticated CLI and a trusted publisher:
+
+~~~bash
+gh extension install github/gh-pr-artifact
+gh pr-artifact publish "$PR_URL" --name ui-verification \
+  --body-file report.md --attach screenshots/before.png \
+  --attach screenshots/after.png --commit "$TESTED_SHA"
+~~~
+
+The report should reference the attached paths. Pin an inspected extension release in CI; the installation command above is for discovery/local setup. GitHub also exposes REST PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name} and MCP server v2.3.0+ with pull_request_artifacts explicitly enabled. Reusing the artifact name updates it; prefer explicit tested commit instead of implicitly binding a late report to the current head.
+
+Have a trusted CI collector check the report's tested SHA/image digest against the current PR head, record tool/test manifest and evidence hashes, and publish with narrow credentials. Treat report HTML/Markdown and media as untrusted; redact secrets/private data, avoid live external script dependencies, and do not give report authors merge authority. A rendered report does not replace required checks or prove its claims.
+
+Pilot one UI PR: deliberately push a new commit while old screenshots are uploading; verify the old report cannot satisfy current-head acceptance and reviewers can distinguish revisions. Measure review time and stale-evidence errors.
+
+Sources: https://docs.github.com/en/pull-requests/reference/pull-request-artifacts and https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request and https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/

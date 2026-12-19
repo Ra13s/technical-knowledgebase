@@ -15,7 +15,7 @@ This is a concrete **authorization and retention** boundary for a probabilistic 
 
 ## Implementation
 
-Use a supported Spring AI baseline (2.1.0 with Spring Boot 4.2, or 2.0.3 on its compatible Boot line). The 2.1 documentation lists these components for Redis caching, with Spring AI BOM managing versions:
+Use a supported patched Spring AI baseline (as of 2026-12-19, 2.1.1 with Spring Boot 4.2.1, or 2.0.4 with Boot 4.1.4). The 2.1 documentation lists these components for Redis caching, with Spring AI BOM managing versions:
 
 ~~~xml
 <dependency>
@@ -100,3 +100,13 @@ Take a real RAG endpoint on a test database, generate 100 repeated and cross-ten
 - [Spring AI ordered session memory](spring-ai-session-parts-replay.md)
 - [Identity-scoped MCP gateway](../ai/identity-scoped-mcp-gateway.md)
 - [MCP protocol upgrades and conformance](../ai/mcp-protocol-upgrades-and-conformance.md)
+
+## Vector retrieval is a separate authorization boundary (2026-12-19)
+
+Spring's 17 December advisories CVE-2026-123888 and CVE-2026-123884 describe two different isolation failures: RedisVectorStore.searchByText can omit caller metadata filtering for particular queries; concurrent OracleVectorStore.add calls can associate metadata with the wrong document. Both are fixed on the current lines in 2.1.1 / 2.0.4 (Oracle also has older-line fixes; consult advisory). These are separate from semantic response caching.
+
+Use verified tenant/owner identifiers from the server at ingestion, segregate indexes or enforce an authoritative document-to-principal lookup after retrieval and before any result is inserted into a model prompt, cache, trace or response. Never rely on the same potentially corrupted metadata as the only post-filter authority. Check Redis literal escaping changes when upgrading; avoid manually pre-escaping filter values. If an affected Oracle deployment cannot upgrade immediately, serialize add calls per shared store instance as a temporary mitigation.
+
+Add integration tests for concurrent A/B ingestion with distinct markers, retrieval across varied text and filter values, mismatched/missing ACL records, and entitlement revocation. Assert no foreign document reaches the model or cache, not merely that the final answer looks correct. Use synthetic data. A successful scoped response-cache test does not establish retrieval isolation.
+
+Sources: https://spring.io/security/cve-2026-123888/ ; https://spring.io/security/cve-2026-123884/ ; https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now/
