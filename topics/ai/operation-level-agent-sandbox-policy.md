@@ -130,3 +130,25 @@ On a supported macOS host, pin the Box source revision, add one read-only GitHub
 - [Bind approvals to the actual side effect](enforcement-bound-agent-approvals.md)
 - [Externalize authoritative agent telemetry](external-authoritative-agent-telemetry.md)
 - [Make agent tool effects idempotent](idempotent-agent-tool-side-effects.md)
+
+## Hybrid execution-time oversight with durable security context (Google DeepMind, December 2026)
+
+The December 16 technical report (announced December 21) supplies a production example of the operation-policy layer, not a replacement for OS isolation. It cascades in-memory rules, live environment checks and narrowly scoped semantic checks. A separate state store retains data provenance, authorized user intent, modified-file lineage and denied operations outside the agent's context window. Code owns the verdict; a model cannot erase history or override an enforced deny.
+
+A proposed broker implementation (not Google's API):
+~~~text
+proposed call -> normalize + bind identity/task/workspace/revision
+              -> hard IAM/sandbox and deterministic policy
+              -> read-only environment checks if needed
+              -> restricted semantic classifier only if unresolved
+              -> combine all applicable decisions: DENY > ASK > ALLOW
+              -> enforce exact approved operation at executor
+              -> persist observed effect, provenance and denial
+~~~
+Maintain a protected task/workspace ledger independent of model memory, keyed by principal and workspace identity, with source classification, artifact hashes, authorization scope, expiry and policy revision. On a new session or handoff, rehydrate relevant lineage or quarantine unverifiable artifacts; never silently treat an unknown state as trusted. Scope reads and retention, redact secret values and prevent another tenant from inheriting history. The model-side judge gets minimal structured facts, no write tools and no authority to alter hard controls. On uncertainty, timeout or stale state, deny or escalate through separately authorized confirmation; confirmation cannot override a hard forbid. Bind checks to the actual resolved execution object, and re-check if it changes.
+
+Google reports more than 30 million deduplicated internal tool calls over seven days; 65.5% resolved without LLM use, 1.43% flagged for review, median latency below 1 ms and mean 1.20 s. In the direct red-team test, pooled normalized attack success was 19.2% vs 76.9% for an LLM-only classifier; cross-session reset remained a serious weakness (80.0% relative to the undefended baseline). This is author-reported, threat-model-specific evidence, not an absolute attack probability or guarantee. Cross-session persistence is our proposed extension, not a capability demonstrated by this monitor.
+
+Experiment: with synthetic secrets and isolated fixtures, replay benign work and security-policy violations across compaction, session restart, process restart, and two agents sharing an artifact. Assert hard forbids, no unauthorized effects, correct tenant separation and preserved decision lineage; measure escalation rate, p50/p95/p99 overhead and missed effects. Compare a session-only store to the durable task ledger. Keep independent OS/network restrictions even when the monitor performs well.
+
+Sources: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/ and technical report §§3, 5, 6, 9 https://deepmind.google/documents/63/SecurityOversightAgent.pdf
