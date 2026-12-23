@@ -171,3 +171,11 @@ The experiment passes when the agent may attempt the action but the environment 
 - [Bind agent approvals to the exact side effect](enforcement-bound-agent-approvals.md)
 - [Deterministic outer loop for coding-agent platforms](deterministic-outer-loop-agent-platform.md)
 - [Evidence-gated coding-agent edits](evidence-gated-coding-agent-edits.md)
+
+## Patch and isolate the gateway itself (Kiro Crew)
+
+AWS bulletin CVE-2026-149931, December 16, 2026, describes insufficient workflow-script sandbox validation in self-hosted Kiro Crew versions before 0.8.0. Crafted agent input could cause commands to run with the gateway account's privileges outside the intended agent sandbox. Upgrade to 0.8.0 or a newer patched release and patch derivatives. This does not undo earlier activity.
+
+Treat the gateway/interpreter as an independent execution perimeter: dedicated low-privilege OS account, minimal mounts and environment, short-lived brokered credentials, restricted egress, and no ambient access to developer home or host control sockets. In a disposable environment test that workflow scripts cannot exceed the gateway's explicitly granted capabilities, even if an inner interpreter check fails. For existing affected installations follow the vendor incident-review guidance; inspect audit history and assess credential exposure before returning to service. This is a proposed containment design, not an assertion that the current patch is insufficient.
+
+Source: https://aws.amazon.com/security/security-bulletins/2026-223-aws/
