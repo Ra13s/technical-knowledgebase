@@ -206,6 +206,36 @@ stop_when:
 
 The outer harness, not the LLM, owns the budget.
 
+## Compare search strategies on both economic and evaluator budgets
+
+Jia et al. (2026-12-22 preprint) compared eleven search harnesses over five mathematical/GPU tasks with two model backbones and common scoring. At a fixed API spend candidate throughput differed by nearly 20x; switching from money to candidate count changed the winning harness for half the task/model pairs. Switching model reversed 41% of pairwise rankings. A coding-agent-controlled greedy loop beat a fixed greedy pipeline on all five tasks with Opus 4.6 at $60, but on only one with Sonnet 4.5 (none when averaging runs). Orchestration also changes context/edit behavior, so this is not an isolated causal measurement of autonomy.
+
+Add two caps and two comparison curves to the optimizer:
+
+~~~yaml
+# illustrative local configuration
+budget:
+  max_api_usd: 20
+  max_evaluations: 100
+  max_wall_minutes: 60
+  max_evaluator_seconds: 900
+record_per_candidate:
+  - candidate_id
+  - parent_ids
+  - artifact_sha
+  - model_and_harness_revision
+  - cumulative_api_cost
+  - cumulative_evaluation_time
+  - correctness_result
+  - fitness
+~~~
+
+Record rejected and failed candidates too; use a consistent definition of an evaluation attempt. Stop when any cap is reached. Compare best **valid** score at common cost checkpoints and separately at common evaluated-candidate counts, only over observed common support. Track wall time and compute expense separately. Repeat with at least two model versions and multiple seeds; report median and spread, not just best lucky run. Freeze the oracle and initial program. Archive distinct promising candidates even if scores tie; recheck finalists against a separate representative workload to detect overfitting. Pick fixed vs agent-directed orchestration by measured cost-quality curve, not model reputation. Never ablate budget enforcement or correctness checks.
+
+Pilot a Java serialization hotspot with a frozen correctness suite and JMH workload: compare independent samples, fixed greedy refinement and a coding-agent-directed greedy loop. Hold models, budgets and evaluators constant within comparisons. These research tasks are not ordinary ticket repair; validate before extrapolating.
+
+Source: https://arxiv.org/abs/2612.36303 (2026-12-22).
+
 ## Why it is useful
 
 LLMs are good at proposing qualitatively different implementations; deterministic systems are good at proving correctness and measuring objective outcomes. Search lets each do the job it is suited for.
