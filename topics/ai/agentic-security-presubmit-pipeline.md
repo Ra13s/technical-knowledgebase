@@ -161,6 +161,32 @@ candidate vulnerability
 
 Google says PageBreak found 500+ XSS vulnerabilities since becoming fully operational in January 2026 and describes near-zero false positives, but these are first-party observations in Google's unusually instrumented and authenticated environment; no independent recall measurement is provided. The differentiator is an independently engineered executable oracle, not model confidence. Source: https://blog.google/security/agentic-hacks-real-proofs-inside-googles-pagebreak-project/ (2026-09-24).
 
+## Feed explicit security obligations back into the implementation session
+
+PurpAgent (Ding et al., 2026-12-22 preprint) adds a preventive and repair-oriented variant: review the task before editing, independently inspect the finished patch and return compact location/boundary/obligation triples to the original implementer. The reviewer tracks changed executable hunks and follows downstream hooks/callers; the implementer retains its accumulated context rather than having a new repair agent rediscover it.
+
+Proposed local protocol (not a PurpAgent API):
+
+~~~yaml
+artifact_sha: "<reviewed candidate SHA>"
+obligations:
+  - id: preserve-account-scope
+    location: PaymentService.java:42
+    boundary: authenticated account ownership
+    required: only the owning account may read its payment
+    evidence: [existing ownership guard, negative authorization test]
+    disposition: OPEN
+~~~
+
+- Preflight: separate legitimate feature objectives from unsafe assumptions; retrieve the actual existing guards. Even benign classifications go through final review.
+- Implementer edits only its isolated worktree. Independent read-only reviewer inventories materially changed hunks, checks callers and consumers, emits obligations and evidence. An empty result requires coverage evidence; it is not proof of security.
+- Resume original implementer with the compact obligations, not the reviewer's full trace. Record SATISFIED, REPAIRED or BLOCKED per ID, with evidence. Cap repair iterations; unresolved or unverified mandatory obligations block publication.
+- Trusted verifier reruns protected functional and security checks on the final SHA; invalidate prior review evidence after edits and independently review affected boundaries again. Reviewer/implementer cannot alter the gate. Human security review remains required where policy says so.
+
+On SusVibes, the authors report joint security+functional success improving 2.15–14.52 percentage points across seven backends. Opus 4.6 ablation: neither stage 9.68%, preflight only 10.75%, final review only 18.82%, both 24.19%. Functional success decreased on two backends despite joint improvement. These are preprint benchmark results, not a production assurance rate. Test the handoff against a separate fresh-context repair agent at matched budgets, using historical authorization changes and protected negative tests; measure joint pass, functional regressions, unresolved obligations, coverage, cost and human review time.
+
+Source: https://arxiv.org/abs/2612.37651 (2026-12-22).
+
 ## Why it is useful
 
 The key design rule is:

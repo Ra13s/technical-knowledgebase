@@ -21,6 +21,8 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-27 — Ground obligations and compare bounded verification](briefs/2026-12-27.md)
+
 - [2026-12-23 — Evaluate tool interfaces and preserve execution authority](briefs/2026-12-23.md)
 - [2026-12-19 — Bound agent progress, incident evidence and MCP resources](briefs/2026-12-19.md)
 - [2026-12-15 — Verify the requirement, boundary and implementation separately](briefs/2026-12-15.md)
@@ -156,6 +158,8 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`Microcks Testcontainers contract testing`](topics/testing/microcks-testcontainers-contract-tests.md) — generate mocks and provider conformance tests from the same OpenAPI/AsyncAPI artifact inside local JUnit/CI tests.
 
 ### Platform / CI / dependency automation
+
+- [PostgreSQL migration safety gates](topics/platform/postgresql-migration-safety-gates.md) — lint changes, replay populated upgrades and rehearse locking under concurrent traffic.
 
 - [Scenario-bound fake providers](topics/platform/scenario-bound-fake-providers.md) — exercise real workflows with synthetic-only adapters and persisted failure scenarios.
 - [CALM architecture contract gates](topics/platform/calm-architecture-contract-gates.md) — validate machine-readable architecture patterns and independently verify implemented controls.
