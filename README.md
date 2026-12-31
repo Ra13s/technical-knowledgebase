@@ -21,6 +21,8 @@ The prompt lives in Git deliberately. A scheduled ChatGPT task can stay small an
 
 Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/). These are meant to be readable summaries of what the run actually taught us; the full discovery/synthesis stays under [`intakes/`](intakes/).
 
+- [2026-12-31 — Build the comparison system before optimizing the agent](briefs/2026-12-31.md)
+
 - [2026-12-27 — Ground obligations and compare bounded verification](briefs/2026-12-27.md)
 
 - [2026-12-23 — Evaluate tool interfaces and preserve execution authority](briefs/2026-12-23.md)
@@ -146,6 +148,9 @@ Each completed intake gets a separate chat-style brief under [`briefs/`](briefs/
 - [`MCP protocol upgrades and conformance`](topics/ai/mcp-protocol-upgrades-and-conformance.md) — isolate protocol-version adapters at the boundary, test old/new contracts and run the official MCP conformance suite in CI.
 
 ### Testing / API contracts
+
+- [Historical PR coding-agent benchmark](topics/testing/historical-pr-coding-agent-benchmark.md) — reconstruct private tasks and independently score correctness, quality and cost.
+- [Self-service performance baseline gates](topics/testing/self-service-performance-baseline-gates.md) — pin comparable workloads and artifacts, validate runs and guard AI-assisted analysis.
 
 - [Specification-clause mutation testing](topics/testing/specification-clause-mutation-testing.md) — mutate requirements before generation; diagnose test gaps separately from generator insensitivity.
 

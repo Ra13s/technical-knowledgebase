@@ -106,3 +106,19 @@ Measure: reference validity, hidden-scenario pass rate, regression escapes after
 - [Event-reducer orchestration](event-reducer-coding-agent-orchestration.md)
 - [Agent-generated test mutation gates](../testing/agent-generated-test-mutation-gates.md)
 - [Evidence-gated coding-agent edits](evidence-gated-coding-agent-edits.md)
+
+## Separate execution success from semantic evidence before promoting memory
+
+The December 30, 2026 preprint *Claims Are Not Evidence* reports Oracle-to-PostgreSQL transformations where target execution did not necessarily match the source engine. Three LLM judges agreed with execution-based assessments in only 28–35 of 45 cases each. A prompt revision improved median source-matching outcomes from 17 to 46 of 80 development units, but only 10 to 11 of 36 held-out units. The abstract also reports that six learned rules were removed and one revised after source-engine checks. Full text was unavailable in this intake; treat the numbers as abstract-level evidence, not a validated general effect.
+
+For a migration agent, assign explicit evidence grades to each case and to any learned rule:
+
+- TARGET_RUNS: converted code executes on the target; useful for syntax/runtime repair only.
+- REFERENCE_MATCH: independently compare source and target on the same fixture, including normalized rows, nulls, error behavior, transaction effects and ordering where contractual.
+- HOLDOUT_MATCH: repeat on frozen cases not used for prompt or memory tuning before promoting the rule to shared memory.
+
+Store the evidence grade, fixture IDs, engine versions, normalization rules, source/target artifact hashes and verifier outcome in a protected ledger. Never turn a target-only successful run into a permanent cross-engine equivalence rule. Quarantine rules invalidated by source replay. Re-evaluate accepted outputs even when agent success-report frequencies look stable. A semantic LLM judge may triage but not replace executable parity when the reference is available.
+
+Experiment: seed 20 Oracle/PostgreSQL test cases involving nulls, timestamp zones, exceptions and transaction effects; hold back 8. Compare target-only feedback vs paired replay, including cost and false promotions. Use disposable databases with synthetic data. This grading ladder is our proposed design, not an API or a reproduction of the paper.
+
+Source: https://arxiv.org/abs/2612.47646 (abstract, 2026-12-30).
