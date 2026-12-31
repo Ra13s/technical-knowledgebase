@@ -125,3 +125,15 @@ Expose three fake targets (Kubernetes read, Grafana read, GitHub comment write) 
 - [Gradual tool disclosure with Spring AI](../spring/spring-ai-tool-search-advisor.md)
 - [Contain coding agents at the environment boundary](environment-first-agent-containment.md)
 - [Externalize authoritative agent telemetry](external-authoritative-agent-telemetry.md)
+
+## Bind persistent OAuth refresh credentials to their actual issuer and endpoint
+
+FastMCP's advisory GHSA-fv6q-rxqh-729h (December 2026) illustrates why checking the currently advertised issuer is insufficient: old records lacked provenance; cached metadata and concurrent stores could pair a token with the wrong issuer; an endpoint could change while the issuer stayed the same.
+
+For a client-side credential store, persist a single atomic record containing token reference, actual login issuer, token endpoint, client ID and resource/account scope. Bind it at the successful login exchange, not from later untrusted discovery. On refresh compare trusted provenance with the validated destination; missing or changed bindings require fresh login, not silent rebinding. Use compare-and-swap or a transaction for refresh rotation and concurrent clients. Avoid logging tokens.
+
+FastMCP users: upgrade all clients sharing the store to 4.2.12 or 3.4.18 (including fastmcp-slim when used), clear stored tokens and log in again, and revoke potentially disclosed credentials at the issuing authorization server. The advisory affects persistent token storage, not its default in-memory store. A software upgrade alone does not repair old record provenance.
+
+Test with synthetic tokens, two fake issuers/endpoints, stale metadata, interrupted storage writes and simultaneous refresh. Assert no refresh request is sent to the unexpected endpoint, and the original token cannot be paired with another client identity.
+
+Source: https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-fv6q-rxqh-729h

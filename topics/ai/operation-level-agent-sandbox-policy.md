@@ -152,3 +152,19 @@ Google reports more than 30 million deduplicated internal tool calls over seven 
 Experiment: with synthetic secrets and isolated fixtures, replay benign work and security-policy violations across compaction, session restart, process restart, and two agents sharing an artifact. Assert hard forbids, no unauthorized effects, correct tenant separation and preserved decision lineage; measure escalation rate, p50/p95/p99 overhead and missed effects. Compare a session-only store to the durable task ledger. Keep independent OS/network restrictions even when the monitor performs well.
 
 Sources: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/ and technical report §§3, 5, 6, 9 https://deepmind.google/documents/63/SecurityOversightAgent.pdf
+
+## Audit new control-plane actions on harness upgrades (OpenCode 2.7)
+
+OpenCode 2.7.0 (2026-12-29) exposes selected internal API routes to Code Mode via its own `opencode_api` permission. Older shell restrictions do not govern that new route surface. Web fetch also moves into Code Mode and requires the appropriate execute and webfetch permissions. Removed experimental switches no longer disable graduated features. Custom subagents have their own permissions rather than automatically inheriting a parent's restrictions.
+
+For a locked-down reviewer, explicitly deny the new actions until reviewed; V2 ordered permission-rule example, merged into the existing agent-specific policy (do not replace unrelated rules):
+
+~~~json
+{"action":"opencode_api","resource":"*","effect":"deny"}
+~~~
+
+Use the installed version's effective configuration and test with disposable sessions and a synthetic external directory. Exercise read-only tools, API session creation, worktree creation, external-directory access and background jobs under both parent and child identities. Assert denied operations have no observed effect, not merely a refusal message. If web research is needed, add only a reviewed narrow permission and independent egress containment. Re-run the same negative suite for every new tool route or upgraded harness; diff action inventories and deny unknown privileged actions in our own broker.
+
+This is an upgrade-specific example, not a claim that OpenCode's policy alone provides an OS sandbox. The release also documents child-job joins and checkpoint retention; these do not prove durable external effects.
+
+Sources: https://github.com/anomalyco/opencode/releases/tag/v2.7.0 ; https://opencode.ai/docs/permissions/
